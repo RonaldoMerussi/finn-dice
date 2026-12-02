@@ -1,6 +1,6 @@
 # Créditos
 
-## Ícones das faces (kits do Grupo dos Anões)
+## Ícones das faces (Grupo dos Anões e A Profecia da Cruz Branca)
 
 Ícones de [game-icons.net](https://game-icons.net), licenciados sob
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
@@ -11,7 +11,8 @@ Autores dos ícones usados: Lorc, Delapouite, Skoll e demais colaboradores do ga
 cracked-mask, blindfold, cut-diamond, yin-yang, meditation,
 broken-skull, rune-stone, crystal-growth, spectre, imperial-crown,
 burning-book, lantern-flame, emerald, orbital, pointy-hat,
-brain-leak, telepathy, floating-crystal, teleport, flying-dagger.
+brain-leak, telepathy, floating-crystal, teleport, flying-dagger,
+bleeding-eye, templar-shield, scroll-unfurled, claw-slashes, spiked-dragon-head.
 
 Os ícones foram recoloridos (gradiente, contorno e brilho) para as faces dos dados.
 

@@ -11,6 +11,8 @@
  *      Akrov (Monge, Leo) ................... safira, contas de oração
  *      Durel (Mago, Icaro) .................. esmeralda, astrolábio
  *      Vorun (Clérigo, Mindu) ............... âmbar, runas ancestrais
+ *  - A Profecia da Cruz Branca:
+ *      Mestre ............................... obsidiana, cruz pátea, dragão negro
  *
  * Todos os sistemas têm d4 (texto), d6, d8, d10, d12, d20 e d100 (imagens + relevo).
  */
@@ -134,12 +136,21 @@ const DWARF_KITS = [
     foreground: "#F2B431", background: "#2A174A", outline: "#150A24", edge: "#C38E28", material: "metal" }
 ];
 
-async function registerDwarfKit(dice3d, kit) {
-  const colorset = `anao_${kit.id}`;
+// ======================================================================
+// Mestre: A Profecia da Cruz Branca (dragão negro e a seita da cruz branca)
+// ======================================================================
+const GM_GROUP = "A Profecia da Cruz Branca";
+const GM_KITS = [
+  { id: "cruzbranca", name: "Mestre (A Profecia da Cruz Branca)", cristal: "obsidiana e cruz branca",
+    foreground: "#E2DCCF", background: "#0B0B0D", outline: "#000000", edge: "#363940", material: "glass" }
+];
+
+async function registerDwarfKit(dice3d, kit, group = DWARF_GROUP, prefix = "anao_") {
+  const colorset = `${prefix}${kit.id}`;
   dice3d.addColorset({
     name: colorset,
     description: `${kit.name}: ${kit.cristal}`,
-    category: DWARF_GROUP,
+    category: group,
     foreground: kit.foreground,
     background: kit.background,
     outline: kit.outline,
@@ -149,24 +160,25 @@ async function registerDwarfKit(dice3d, kit) {
     font: "Georgia",
     visibility: "visible"
   });
-  await registerSystem(dice3d, `anao_${kit.id}`, kit.name, DWARF_GROUP);
-  dice3d.addDicePreset({ type: "d4", labels: ["1", "2", "3", "4"], system: `anao_${kit.id}`,
-                         colorset, font: "Georgia" });
+  const system = `${prefix}${kit.id}`;
+  await registerSystem(dice3d, system, kit.name, group);
+  dice3d.addDicePreset({ type: "d4", labels: ["1", "2", "3", "4"], system, colorset, font: "Georgia" });
   const folder = `assets/kits/${kit.id}`;
   for (const die of IMAGE_DICE) {
     dice3d.addDicePreset({
       type: die.type,
       labels: faces(folder, die.type, die.count, "", die.rotate),
       bumpMaps: faces(folder, die.type, die.count, "_bump", die.rotate),
-      system: `anao_${kit.id}`,
+      system,
       colorset
     });
   }
-  await preload(dice3d, `anao_${kit.id}`);
+  await preload(dice3d, system);
 }
 
 Hooks.once("diceSoNiceReady", async (dice3d) => {
   await registerFinn(dice3d);
   for (const kit of DWARF_KITS) await registerDwarfKit(dice3d, kit);
-  console.log(`${MODULE_ID} | ${1 + DWARF_KITS.length} sistemas de dados registrados`);
+  for (const kit of GM_KITS) await registerDwarfKit(dice3d, kit, GM_GROUP, "mestre_");
+  console.log(`${MODULE_ID} | ${1 + DWARF_KITS.length + GM_KITS.length} sistemas de dados registrados`);
 });

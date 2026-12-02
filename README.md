@@ -1,6 +1,6 @@
-# Dados do Finn e do Grupo dos Anões (Dice So Nice)
+# Dados do Finn Artesão
 
-Módulo do [Foundry VTT](https://foundryvtt.com/) que adiciona seis kits de dados customizados para o
+Módulo do [Foundry VTT](https://foundryvtt.com/) que adiciona sete kits de dados customizados para o
 [Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice). Cada kit é um *sistema* separado na
 lista do Dice So Nice, então cada jogador escolhe o seu — e todos têm o conjunto completo: d4, d6,
 d8, d10, d12, d20 e d100.
@@ -15,9 +15,11 @@ d8, d10, d12, d20 e d100.
 | **Akrov** | Monge (Leo) | Safira e contas de oração |
 | **Durel** | Mago (Icaro) | Esmeralda e astrolábio |
 | **Vorun** | Clérigo (Mindu) | Âmbar e runas ancestrais |
+| **Mestre** | A Profecia da Cruz Branca | Obsidiana e branco-osso: a cruz pátea da seita e o dragão negro |
 
-Os cinco kits dos anões aparecem agrupados como **"Grupo dos Anões"** na lista. Em cada um, o d20
-traz ícones próprios do personagem nas faces 1, 5, 10, 15 e 20.
+Na lista do Dice So Nice os kits aparecem agrupados: os cinco anões em **"Grupo dos Anões"** e o do
+Mestre em **"A Profecia da Cruz Branca"**. Em todos eles o d20 traz ícones próprios nas faces
+1, 5, 10, 15 e 20.
 
 ## Dependências
 
@@ -55,7 +57,7 @@ O script aceita opcionalmente a pasta de saída como argumento (padrão `assets`
 cada dado (raio da engrenagem e centro vertical do conteúdo) é controlado pelas chaves `ring` e `cy`
 de cada entrada do dicionário `DICE`, no topo do script.
 
-### Kits do Grupo dos Anões (`assets/kits/<personagem>/`)
+### Kits dos anões e do Mestre (`assets/kits/<personagem>/`)
 
 Gerados por [`tools/dicegen/gen.js`](tools/dicegen/gen.js), que renderiza SVG com
 [resvg](https://github.com/yisibl/resvg-js) e usa ícones do

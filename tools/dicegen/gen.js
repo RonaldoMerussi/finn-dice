@@ -52,6 +52,13 @@ const KITS = {
     // Ladino Soulknife: mente falha (1), Sussurros Psíquicos (5), Teleporte Psíquico (15), Lâmina Psíquica (20)
     icons: { 1: "brain-leak", 5: "telepathy", 10: "floating-crystal", 15: "teleport", 20: "flying-dagger" },
   },
+  cruzbranca: {
+    title: "Mestre (A Profecia da Cruz Branca)",
+    gem: ["#FFFFFF", "#E2DCCF", "#6F685D"], metal: ["#8C919B", "#363940", "#0C0D10"],
+    outline: "#000000", body: "#0B0B0D", frame: "templar", glow: "#FF2A1F", decoGem: true,
+    // olho sangrando (1), a seita (5), a profecia (10), garras (15), o dragão negro (20)
+    icons: { 1: "bleeding-eye", 5: "templar-shield", 10: "scroll-unfurled", 15: "claw-slashes", 20: "spiked-dragon-head" },
+  },
 };
 
 const nums = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
@@ -145,6 +152,24 @@ const FRAMES = {
     }
     return { band, deco, cuts: [] };
   },
+  // cruz pátea da seita + espinhos de dragão
+  templar(cx, cy, R) {
+    const band = ringPath(cx, cy, R * 0.86, R * 0.78);
+    const deco = [];
+    for (let i = 0; i < 4; i++) {
+      const a = i * 90 - 90;
+      deco.push(poly([polar(cx, cy, R * 0.80, a - 10), polar(cx, cy, R * 1.13, a - 21),
+                      polar(cx, cy, R * 1.05, a), polar(cx, cy, R * 1.13, a + 21), polar(cx, cy, R * 0.80, a + 10)]));
+    }
+    const decoMetal = [];
+    for (let i = 0; i < 4; i++) {
+      for (const off of [-12, 12]) {
+        const a = i * 90 - 45 + off;
+        decoMetal.push(poly([polar(cx, cy, R * 0.84, a - 5), polar(cx, cy, R * 1.03, a + (off > 0 ? 4 : -4)), polar(cx, cy, R * 0.84, a + 5)]));
+      }
+    }
+    return { band, deco, decoMetal, cuts: [] };
+  },
   // tempestade: estrela de raios pontiaguda
   storm(cx, cy, R) {
     const n = 12;
@@ -177,6 +202,7 @@ function faceSvg(kit, die, label, mode) {
 
   const fr = FRAMES[kit.frame](cx, cy, R);
   let g = "";
+  for (const d of fr.decoMetal || []) g += `<path d="${d}" fill="${metalFill}" ${outlineAttrs(strokeW * 0.6)}/>`;
   g += `<path d="${fr.band}" fill="${metalFill}" fill-rule="evenodd" ${outlineAttrs(strokeW * 0.8)}/>`;
   for (const d of fr.deco) g += kit.decoGem && color
     ? `<path d="${d}" fill="url(#gem)" ${outlineAttrs(strokeW * 0.5)} filter="url(#shadow)"/>`
