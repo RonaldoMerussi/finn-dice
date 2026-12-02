@@ -32,7 +32,7 @@ jobs:
 
       - name: Build finn-dice.zip
         run: |
-          zip -r finn-dice.zip module.json scripts assets
+          zip -r finn-dice.zip module.json scripts assets CREDITS.md LICENSE
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

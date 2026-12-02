@@ -1,0 +1,13 @@
+{
+  "name": "finn-dice-gen",
+  "private": true,
+  "description": "Gerador das faces dos kits de dados (Dice So Nice)",
+  "scripts": {
+    "preview": "node gen.js preview preview.png",
+    "build": "node gen.js full ../../assets"
+  },
+  "dependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

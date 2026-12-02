@@ -4,3 +4,5 @@ __pycache__/
 dist/
 finn-dice.zip
 .temp
+node_modules/
+tools/dicegen/preview.png
